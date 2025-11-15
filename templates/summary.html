@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Summary • Expense Tracker{% endblock %}
+{% block content %}
+<section class="section">
+    <h1 class="section-title">Monthly Summary</h1>
+
+    {% if data and data|length > 0 %}
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th class="text-right">Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in data %}
+                    <tr>
+                        <td>{{ row["month"] }}</td>
+                        <td>{{ "{:.2f}".format(row["total"]|float) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <h2>No data yet</h2>
+        <p>Add some expenses to see your monthly totals.</p>
+        <a class="btn btn-primary" href="{{ url_for('add') }}">Add Expense</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
